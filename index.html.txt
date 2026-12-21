@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>അഭിഷേക് സാജൻ & അശ്വതി രാധാകൃഷ്ണൻ — വിവാഹ സത്കാരം</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #222522;
+      --muted: #666c65;
+      --accent: #5e7365;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 28, 25, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 50;
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+    .overlay.hidden { display: none; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+    }
+    .hero {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+    .content { padding: 32px 24px; text-align: center; }
+    .tag {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      text-align: left;
+      margin: 24px 0;
+    }
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .box {
+      background: #faf8f5;
+      border: 1px solid #ece7df;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 6px; }
+    .music-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .music-bar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay">
+    <p style="letter-spacing:0.12em;font-size:0.85rem;opacity:0.85;">DIGITAL INVITATION</p>
+    <h2>അഭിഷേക് സാജൻ & അശ്വതി രാധാകൃഷ്ണൻ</h2>
+    <p style="max-width:360px;opacity:0.85;">സംഗീതത്തോടെ ക്ഷണപത്രം തുറക്കാൻ താഴെ ക്ലിക്ക് ചെയ്യുക.</p>
+    <button class="btn" id="openBtn">Open Invitation</button>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <!-- നിങ്ങളുടെ ഫോട്ടോ 'photo.jpg' എന്ന പേരിൽ index.html-ന്റെ അതേ ഫോൾഡറിൽ വയ്ക്കുക -->
+      <img class="hero" src="photo.jpg" alt="Couple Photo" />
+      <div class="content">
+        <div class="tag">Wedding Reception</div>
+        <h1>അഭിഷേക് സാജൻ &amp; അശ്വതി രാധാകൃഷ്ണൻ</h1>
+        <p class="subtitle">ഞങ്ങളുടെ വിവാഹ സത്കാരത്തിലേക്ക് സ്നേഹപൂർവ്വം സ്വാഗതം</p>
+
+        <div class="grid">
+          <div class="box">
+            <h3>വരൻ</h3>
+            <p>അഭിഷേക് സാജൻ<br />മകൻ: എം.കെ. സാജൻ &amp; സിന്ധു സാജൻ</p>
+          </div>
+          <div class="box">
+            <h3>വധു</h3>
+            <p>അശ്വതി രാധാകൃഷ്ണൻ<br />മകൾ: രാധാകൃഷ്ണൻ</p>
+          </div>
+          <div class="box">
+            <h3>തീയതി &amp; സമയം</h3>
+            <p>2027 ജനുവരി 7, വ്യാഴം<br />രാവിലെ 10:00 / 11:00 (സ്ഥിരീകരിക്കുക)</p>
+          </div>
+          <div class="box">
+            <h3>വേദി</h3>
+            <p>സെന്റ് ജോർജ്ജ് ചർച്ച് പാരിഷ് ഹാൾ, കരിമുകൾ</p>
+          </div>
+        </div>
+
+        <div class="box" style="text-align:center;">
+          <h3>Best Compliments</h3>
+          <p>ഐശ്വര്യ സജൻ, ജോബിൻ മാണി, അർജിത് സാജൻ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="music-bar">
+    <span>BGM</span>
+    <button id="toggleMusic" type="button">Play</button>
+  </div>
+
+  <!-- ഇഷ്ടമുള്ള MP3 ഫയൽ 'music.mp3' എന്ന പേരിൽ അതേ ഫോൾഡറിൽ ചേർക്കുക -->
+  <audio id="bgm" loop preload="metadata">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('openBtn');
+    const bgm = document.getElementById('bgm');
+    const toggleMusic = document.getElementById('toggleMusic');
+
+    function syncLabel() {
+      toggleMusic.textContent = bgm.paused ? 'Play' : 'Pause';
+    }
+
+    openBtn.addEventListener('click', async () => {
+      overlay.classList.add('hidden');
+      try {
+        await bgm.play();
+      } catch (_) {}
+      syncLabel();
+    });
+
+    toggleMusic.addEventListener('click', async () => {
+      if (bgm.paused) {
+        try { await bgm.play(); } catch (_) {}
+      } else {
+        bgm.pause();
+      }
+      syncLabel();
+    });
+  </script>
+</body>
+</html>
