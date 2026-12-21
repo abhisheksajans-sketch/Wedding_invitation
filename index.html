@@ -1,19 +1,17 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhishek Sajan & Aswathi Radhakrishnan - Wedding Reception Invitation</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek & Aswathi - Wedding Reception Invitation</title>
     <style>
         :root {
-            --bg-primary: #fdfbf7;
-            --bg-secondary: #f4f0ea;
-            --text-primary: #2d312e;
-            --text-secondary: #5a5f5b;
-            --accent: #4a5d4e;
-            --accent-light: #e8ede8;
-            --gold: #c5a059;
-            --border: #dfd8cd;
+            --bg-primary: #FDFBF7;
+            --bg-secondary: #F4F0EA;
+            --text-primary: #2D312E;
+            --text-secondary: #5A5F5B;
+            --accent: #4A5D4E;
+            --gold: #C5A059;
+            --border: #DFD8CD;
         }
         * {
             box-sizing: border-box;
@@ -25,7 +23,7 @@
             font-family: 'Georgia', serif;
             color: var(--text-primary);
             line-height: 1.6;
-            padding: 20px 10px;
+            padding: 40px 10px;
             display: flex;
             justify-content: center;
             min-height: 100vh;
@@ -36,7 +34,7 @@
             width: 100%;
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 40px 30px;
+            padding: 50px 30px;
             text-align: center;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             position: relative;
@@ -55,10 +53,14 @@
             margin-bottom: 30px;
         }
         .couple-names {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: normal;
             color: var(--accent);
-            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .parents {
+            font-size: 14px;
+            color: var(--text-secondary);
             margin-bottom: 5px;
         }
         .event-type {
@@ -66,33 +68,33 @@
             text-transform: uppercase;
             letter-spacing: 3px;
             color: var(--text-secondary);
-            margin-bottom: 25px;
+            margin-top: 15px;
         }
-        .photo-frame {
-            width: 220px;
-            height: 220px;
-            margin: 0 auto 30px;
+        .photo-container {
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
             overflow: hidden;
+            margin: 0 auto 30px;
             border: 3px solid var(--gold);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            background-color: #eee;
+            background-color: #ddd;
         }
-        .photo-frame img {
+        .photo-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            display: block;
         }
-        .invitation-text {
-            font-size: 15px;
+        .quote {
+            font-style: italic;
+            font-size: 16px;
             color: var(--text-secondary);
-            margin-bottom: 30px;
+            margin-bottom: 40px;
+            line-height: 1.8;
         }
         .details-section {
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
-            padding: 25px 0;
+            padding: 30px 0;
             margin-bottom: 30px;
         }
         .date {
@@ -105,40 +107,65 @@
             font-size: 18px;
             color: var(--gold);
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
         }
         .location {
             font-size: 16px;
             color: var(--text-primary);
         }
+        .action-container {
+            margin-bottom: 30px;
+        }
+        .btn-directions {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-directions:hover {
+            background-color: #38483B;
+        }
+        .audio-container {
+            margin-top: 20px;
+        }
         .footer {
-            font-size: 13px;
+            font-size: 15px;
             color: var(--text-secondary);
             font-style: italic;
         }
         @media (max-width: 480px) {
             .invitation-card {
-                padding: 30px 20px;
+                padding: 40px 20px;
             }
             .couple-names {
-                font-size: 24px;
+                font-size: 26px;
             }
         }
     </style>
 </head>
 <body>
+
     <div class="invitation-card">
         <div class="header">
-            <h1 class="couple-names">Abhishek & Aswathi</h1>
+            <h1 class="couple-names">Abhishek</h1>
+            <div class="parents">son of Sajan MK & Sindhu Sajan</div>
+            <div style="font-size: 20px; color: var(--gold); margin: 10px 0;">&</div>
+            <h1 class="couple-names" style="margin-top: 10px;">Aswathi</h1>
+            <div class="parents">daughter of K Radhakrishnan</div>
             <div class="event-type">Wedding Reception Invitation</div>
         </div>
 
-        <div class="photo-frame">
-            <img src="photo.jpg" alt="Abhishek and Aswathi" />
+        <div class="photo-container">
+            <img src="couple-photo.jpg" alt="Abhishek and Aswathi" onerror="this.style.display='none'">
         </div>
 
-        <p class="invitation-text">
-            Together with their families, they request the pleasure of your company at the celebration of their marriage.
+        <p class="quote">
+            "Two souls with but a single thought, two hearts that beat as one."
         </p>
 
         <div class="details-section">
@@ -147,9 +174,35 @@
             <div class="location">Convention Centre, Kerala</div>
         </div>
 
-        <div class="footer">
+        <div class="action-container">
+            <a href="https://maps.app.goo.gl/vnfS3kswUgnwKuUm8?g_st=iw" class="btn-directions" target="_blank">Get Directions</a>
+        </div>
+
+        <div class="audio-container">
+            <audio id="bg-music" loop>
+                <source src="https://actions.google.com/sounds/v1/ambiences/outdoor_holly_and_ivy.ogg" type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+            <button onclick="toggleMusic()" style="background: none; border: 1px solid var(--gold); padding: 5px 15px; border-radius: 4px; color: var(--gold); cursor: pointer;">
+                Toggle Music
+            </button>
+        </div>
+
+        <div class="footer" style="margin-top: 30px;">
             With warm regards
         </div>
     </div>
+
+    <script>
+        function toggleMusic() {
+            var music = document.getElementById("bg-music");
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+    </script>
+
 </body>
 </html>
