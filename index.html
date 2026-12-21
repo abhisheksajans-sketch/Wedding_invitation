@@ -1,208 +1,463 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhishek & Aswathi - Wedding Reception Invitation</title>
-    <style>
-        :root {
-            --bg-primary: #FDFBF7;
-            --bg-secondary: #F4F0EA;
-            --text-primary: #2D312E;
-            --text-secondary: #5A5F5B;
-            --accent: #4A5D4E;
-            --gold: #C5A059;
-            --border: #DFD8CD;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: var(--bg-secondary);
-            font-family: 'Georgia', serif;
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding: 40px 10px;
-            display: flex;
-            justify-content: center;
-            min-height: 100vh;
-        }
-        .invitation-card {
-            background-color: var(--bg-primary);
-            max-width: 500px;
-            width: 100%;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 50px 30px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            position: relative;
-        }
-        .invitation-card::after {
-            content: "";
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 1px solid rgba(197, 160, 89, 0.3);
-            pointer-events: none;
-        }
-        .header {
-            margin-bottom: 30px;
-        }
-        .couple-names {
-            font-size: 32px;
-            font-weight: normal;
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-        .parents {
-            font-size: 14px;
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-        }
-        .event-type {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--text-secondary);
-            margin-top: 15px;
-        }
-        .photo-container {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            overflow: hidden;
-            margin: 0 auto 30px;
-            border: 3px solid var(--gold);
-            background-color: #ddd;
-        }
-        .photo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .quote {
-            font-style: italic;
-            font-size: 16px;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            line-height: 1.8;
-        }
-        .details-section {
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 30px 0;
-            margin-bottom: 30px;
-        }
-        .date {
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--accent);
-            margin-bottom: 5px;
-        }
-        .time {
-            font-size: 18px;
-            color: var(--gold);
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-        .location {
-            font-size: 16px;
-            color: var(--text-primary);
-        }
-        .action-container {
-            margin-bottom: 30px;
-        }
-        .btn-directions {
-            display: inline-block;
-            background-color: var(--accent);
-            color: #fff;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 14px;
-            letter-spacing: 1px;
-            transition: background-color 0.3s ease;
-        }
-        .btn-directions:hover {
-            background-color: #38483B;
-        }
-        .audio-container {
-            margin-top: 20px;
-        }
-        .footer {
-            font-size: 15px;
-            color: var(--text-secondary);
-            font-style: italic;
-        }
-        @media (max-width: 480px) {
-            .invitation-card {
-                padding: 40px 20px;
-            }
-            .couple-names {
-                font-size: 26px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Abhishek &amp; Aswathi | Wedding Reception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f4faf7;
+      --cream-2: #edf6f2;
+      --sage-dark: #4a8f7c;
+      --sage-deep: #2f5f52;
+      --gold: #c9a270;
+      --text-dark: #1e2e28;
+      --text-mid: #4a5c55;
+      --border: #d8ebe4;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Entry Gate */
+    #entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at top, #3b7464, var(--sage-deep));
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #entry-gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    #entry-gate h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 500;
+    }
+    .gate-btn {
+      border: 1px solid rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 999px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    /* Sections */
+    section { padding: 84px 20px; text-align: center; }
+    .container { max-width: 768px; margin: 0 auto; }
+
+    /* Hero + Shimmer */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #f7fffc 0%, var(--cream-2) 100%);
+      position: relative;
+    }
+    .hero-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 28px;
+      box-shadow: 0 24px 64px -12px rgba(47, 95, 82, 0.14);
+    }
+    .couple-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.6rem, 8vw, 4.2rem);
+      line-height: 1.08;
+      background: linear-gradient(110deg, var(--sage-deep) 20%, #e7cfa3 48%, var(--sage-deep) 76%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4.5s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 100% 50%; }
+      50% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .parents {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-top: 10px;
+    }
+    .amp-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 22px auto;
+      max-width: 240px;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+    }
+    .amp-row::before, .amp-row::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .scroll-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 34px;
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: bounce 2.2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* Headings */
+    .sec-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 8px;
+    }
+    .sec-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      color: var(--sage-deep);
+      margin-bottom: 24px;
+    }
+
+    /* Scratch Cards */
+    .scratch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(96px, 140px));
+      justify-content: center;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .scratch-card {
+      position: relative;
+      height: 150px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(47, 95, 82, 0.08);
+    }
+    .scratch-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: var(--sage-deep);
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    /* Photo & Event */
+    .photo-frame {
+      max-width: 620px;
+      margin: 24px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--white);
+      box-shadow: 0 18px 40px rgba(47, 95, 82, 0.12);
+    }
+    .photo-frame img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+    .event-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 24px;
+      box-shadow: 0 16px 38px rgba(47, 95, 82, 0.08);
+    }
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--sage-deep);
+      margin: 14px 0 24px;
+    }
+    .btn-directions {
+      display: inline-block;
+      background: var(--sage-deep);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Sliding Gallery */
+    .gallery-mask {
+      overflow: hidden;
+      border-radius: 16px;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    }
+    .gallery-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: galleryScroll 28s linear infinite;
+    }
+    .gallery-track img {
+      height: 300px;
+      width: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    @keyframes galleryScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Countdown */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 24px auto 0;
+    }
+    .cd-unit {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 8px;
+    }
+    .cd-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--sage-deep);
+    }
+    .cd-lbl { font-size: 0.68rem; letter-spacing: 0.18em; color: var(--text-mid); }
+
+    /* Music Button */
+    .music-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.95);
+      color: var(--sage-deep);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    footer {
+      background: var(--sage-deep);
+      color: #f5ecd4;
+      padding: 56px 20px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
+  <div id="entry-gate" role="button" tabindex="0">
+    <span style="letter-spacing:0.3em;text-transform:uppercase;font-size:0.75rem;">Wedding Invitation</span>
+    <h2>Abhishek &amp; Aswathi</h2>
+    <button type="button" class="gate-btn">Tap to open</button>
+  </div>
 
-    <div class="invitation-card">
-        <div class="header">
-            <h1 class="couple-names">Abhishek</h1>
-            <div class="parents">son of Sajan MK & Sindhu Sajan</div>
-            <div style="font-size: 20px; color: var(--gold); margin: 10px 0;">&</div>
-            <h1 class="couple-names" style="margin-top: 10px;">Aswathi</h1>
-            <div class="parents">daughter of K Radhakrishnan</div>
-            <div class="event-type">Wedding Reception Invitation</div>
-        </div>
-
-        <div class="photo-container">
-            <img src="couple-photo.jpg" alt="Abhishek and Aswathi" onerror="this.style.display='none'">
-        </div>
-
-        <p class="quote">
-            "Two souls with but a single thought, two hearts that beat as one."
-        </p>
-
-        <div class="details-section">
-            <div class="date">Thursday, January 7, 2027</div>
-            <div class="time">11:00 AM</div>
-            <div class="location">Convention Centre, Kerala</div>
-        </div>
-
-        <div class="action-container">
-            <a href="https://maps.app.goo.gl/vnfS3kswUgnwKuUm8?g_st=iw" class="btn-directions" target="_blank">Get Directions</a>
-        </div>
-
-        <div class="audio-container">
-            <audio id="bg-music" loop>
-                <source src="https://actions.google.com/sounds/v1/ambiences/outdoor_holly_and_ivy.ogg" type="audio/ogg">
-                Your browser does not support the audio element.
-            </audio>
-            <button onclick="toggleMusic()" style="background: none; border: 1px solid var(--gold); padding: 5px 15px; border-radius: 4px; color: var(--gold); cursor: pointer;">
-                Toggle Music
-            </button>
-        </div>
-
-        <div class="footer" style="margin-top: 30px;">
-            With warm regards
-        </div>
+  <section id="hero">
+    <div class="hero-card">
+      <div class="couple-name">Abhishek</div>
+      <div class="parents">Son of Sajan MK &amp; Sindhu Sajan</div>
+      <div class="amp-row">&amp;</div>
+      <div class="couple-name">Aswathi</div>
+      <div class="parents">Daughter of K Radhakrishnan</div>
     </div>
+    <a href="#scratch-section" class="scroll-link">Scroll to see magic <span>↓</span></a>
+  </section>
 
-    <script>
-        function toggleMusic() {
-            var music = document.getElementById("bg-music");
-            if (music.paused) {
-                music.play();
-            } else {
-                music.pause();
-            }
-        }
-    </script>
+  <section id="scratch-section">
+    <div class="container">
+      <span class="sec-label">The Date</span>
+      <h2 class="sec-heading">Save the Date</h2>
+      <p style="color:var(--text-mid);font-size:0.9rem;">Scratch below to reveal our reception date</p>
+      <div class="scratch-grid">
+        <div class="scratch-card"><div class="scratch-value">JAN</div><canvas class="scratch-canvas" data-label="MONTH"></canvas></div>
+        <div class="scratch-card"><div class="scratch-value">07</div><canvas class="scratch-canvas" data-label="DAY"></canvas></div>
+        <div class="scratch-card"><div class="scratch-value">2027</div><canvas class="scratch-canvas" data-label="YEAR"></canvas></div>
+      </div>
+    </div>
+  </section>
 
+  <section id="photo-section">
+    <div class="container">
+      <span class="sec-label">Together</span>
+      <h2 class="sec-heading">A Celebration of Love</h2>
+      <div class="photo-frame">
+        <img src="couple-photo.jpg" alt="Abhishek and Aswathi" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </section>
+
+  <section id="event-section">
+    <div class="container">
+      <span class="sec-label">The Celebrations</span>
+      <h2 class="sec-heading">Wedding Reception</h2>
+      <div class="event-card">
+        <div style="letter-spacing:0.2em;font-size:0.85rem;color:var(--gold);font-weight:500;">THURSDAY | 07 | JAN 2027 · 11:00 AM</div>
+        <div class="venue-name">St. George Church Parish Hall</div>
+        <a href="https://maps.app.goo.gl/vnfS3kswUgnwKuUm8?g_st=iw" target="_blank" rel="noopener noreferrer" class="btn-directions">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery-section">
+    <div class="container">
+      <span class="sec-label">Memories</span>
+      <h2 class="sec-heading">Moments We Cherish</h2>
+      <div class="gallery-mask">
+        <div class="gallery-track">
+          <img src="couple-photo.jpg" alt="Moment 1" onerror="this.style.display='none'" />
+          <img src="photo-2.jpg" alt="Moment 2" onerror="this.style.display='none'" />
+          <img src="photo-3.jpg" alt="Moment 3" onerror="this.style.display='none'" />
+          <img src="couple-photo.jpg" alt="Moment 1" onerror="this.style.display='none'" />
+          <img src="photo-2.jpg" alt="Moment 2" onerror="this.style.display='none'" />
+          <img src="photo-3.jpg" alt="Moment 3" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="countdown-section">
+    <div class="container">
+      <span class="sec-label">Counting Down</span>
+      <h2 class="sec-heading">January 7, 2027</h2>
+      <div class="cd-grid">
+        <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">DAYS</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">HOURS</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">MINS</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">SECS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="font-style:italic;font-size:1.2rem;margin-bottom:12px;">We can't wait to celebrate with you!</p>
+    <p style="letter-spacing:0.2em;text-transform:uppercase;font-size:0.85rem;">Abhishek &amp; Aswathi</p>
+  </footer>
+
+  <audio id="bg-music" loop preload="none">
+    <source src="https://actions.google.com/sounds/v1/ambiences/outdoor_holly_and_ivy.ogg" type="audio/ogg" />
+  </audio>
+  <button type="button" class="music-fab" id="music-btn">♪ Music: Off</button>
+
+  <script>
+    const gate = document.getElementById('entry-gate');
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+
+    function updateMusicLabel() {
+      musicBtn.textContent = audio.paused ? '♪ Music: Off' : '♪ Music: On';
+    }
+
+    gate.addEventListener('click', () => {
+      gate.classList.add('hidden');
+      audio.play().catch(() => {}).finally(updateMusicLabel);
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+      updateMusicLabel();
+    });
+
+    // Scratch cards
+    document.querySelectorAll('.scratch-canvas').forEach((canvas) => {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 130;
+      canvas.height = rect.height || 150;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#4a8f7c';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#f7fffc';
+      ctx.font = '600 12px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCRATCH', canvas.width / 2, canvas.height / 2 + 4);
+
+      let drawing = false;
+      const scratch = (e) => {
+        if (!drawing) return;
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(clientX - r.left, clientY - r.top, 20, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      canvas.addEventListener('pointerdown', () => { drawing = true; });
+      window.addEventListener('pointerup', () => { drawing = false; });
+      canvas.addEventListener('pointermove', scratch);
+      canvas.addEventListener('touchmove', (e) => { drawing = true; scratch(e); }, { passive: true });
+    });
+
+    // Countdown to Jan 7, 2027 11:00 AM IST
+    const target = new Date('2027-01-07T11:00:00+05:30').getTime();
+    setInterval(() => {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }, 1000);
+  </script>
 </body>
 </html>
