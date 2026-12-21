@@ -1,197 +1,155 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>അഭിഷേക് സാജൻ & അശ്വതി രാധാകൃഷ്ണൻ — വിവാഹ സത്കാരം</title>
-  <style>
-    :root {
-      --bg: #f6f3ee;
-      --card: #ffffff;
-      --ink: #222522;
-      --muted: #666c65;
-      --accent: #5e7365;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 28, 25, 0.92);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      z-index: 50;
-      color: #fff;
-      text-align: center;
-      padding: 24px;
-    }
-    .overlay.hidden { display: none; }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 36px rgba(0,0,0,0.08);
-    }
-    .hero {
-      width: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      object-position: center 35%;
-      display: block;
-    }
-    .content { padding: 32px 24px; text-align: center; }
-    .tag {
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    h1 { font-size: 2rem; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); margin-bottom: 24px; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      text-align: left;
-      margin: 24px 0;
-    }
-    @media (min-width: 600px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-    }
-    .box {
-      background: #faf8f5;
-      border: 1px solid #ece7df;
-      border-radius: 14px;
-      padding: 16px;
-    }
-    .box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 6px; }
-    .music-bar {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      background: var(--ink);
-      color: #fff;
-      border-radius: 999px;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .music-bar button {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abhishek Sajan & Aswathi Radhakrishnan - Wedding Reception Invitation</title>
+    <style>
+        :root {
+            --bg-primary: #fdfbf7;
+            --bg-secondary: #f4f0ea;
+            --text-primary: #2d312e;
+            --text-secondary: #5a5f5b;
+            --accent: #4a5d4e;
+            --accent-light: #e8ede8;
+            --gold: #c5a059;
+            --border: #dfd8cd;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg-secondary);
+            font-family: 'Georgia', serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px 10px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .invitation-card {
+            background-color: var(--bg-primary);
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        .invitation-card::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+        }
+        .header {
+            margin-bottom: 30px;
+        }
+        .couple-names {
+            font-size: 28px;
+            font-weight: normal;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .event-type {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+        .photo-frame {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background-color: #eee;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .invitation-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+        .details-section {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 25px 0;
+            margin-bottom: 30px;
+        }
+        .date {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        .time {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .location {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        .footer {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        @media (max-width: 480px) {
+            .invitation-card {
+                padding: 30px 20px;
+            }
+            .couple-names {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="overlay" id="overlay">
-    <p style="letter-spacing:0.12em;font-size:0.85rem;opacity:0.85;">DIGITAL INVITATION</p>
-    <h2>അഭിഷേക് സാജൻ & അശ്വതി രാധാകൃഷ്ണൻ</h2>
-    <p style="max-width:360px;opacity:0.85;">സംഗീതത്തോടെ ക്ഷണപത്രം തുറക്കാൻ താഴെ ക്ലിക്ക് ചെയ്യുക.</p>
-    <button class="btn" id="openBtn">Open Invitation</button>
-  </div>
-
-  <div class="wrap">
-    <div class="card">
-      <!-- നിങ്ങളുടെ ഫോട്ടോ 'photo.jpg' എന്ന പേരിൽ index.html-ന്റെ അതേ ഫോൾഡറിൽ വയ്ക്കുക -->
-      <img class="hero" src="photo.jpg" alt="Couple Photo" />
-      <div class="content">
-        <div class="tag">Wedding Reception</div>
-        <h1>അഭിഷേക് സാജൻ &amp; അശ്വതി രാധാകൃഷ്ണൻ</h1>
-        <p class="subtitle">ഞങ്ങളുടെ വിവാഹ സത്കാരത്തിലേക്ക് സ്നേഹപൂർവ്വം സ്വാഗതം</p>
-
-        <div class="grid">
-          <div class="box">
-            <h3>വരൻ</h3>
-            <p>അഭിഷേക് സാജൻ<br />മകൻ: എം.കെ. സാജൻ &amp; സിന്ധു സാജൻ</p>
-          </div>
-          <div class="box">
-            <h3>വധു</h3>
-            <p>അശ്വതി രാധാകൃഷ്ണൻ<br />മകൾ: രാധാകൃഷ്ണൻ</p>
-          </div>
-          <div class="box">
-            <h3>തീയതി &amp; സമയം</h3>
-            <p>2027 ജനുവരി 7, വ്യാഴം<br />രാവിലെ 10:00 / 11:00 (സ്ഥിരീകരിക്കുക)</p>
-          </div>
-          <div class="box">
-            <h3>വേദി</h3>
-            <p>സെന്റ് ജോർജ്ജ് ചർച്ച് പാരിഷ് ഹാൾ, കരിമുകൾ</p>
-          </div>
+    <div class="invitation-card">
+        <div class="header">
+            <h1 class="couple-names">Abhishek & Aswathi</h1>
+            <div class="event-type">Wedding Reception Invitation</div>
         </div>
 
-        <div class="box" style="text-align:center;">
-          <h3>Best Compliments</h3>
-          <p>ഐശ്വര്യ സജൻ, ജോബിൻ മാണി, അർജിത് സാജൻ</p>
+        <div class="photo-frame">
+            <img src="photo.jpg" alt="Abhishek and Aswathi" />
         </div>
-      </div>
+
+        <p class="invitation-text">
+            Together with their families, they request the pleasure of your company at the celebration of their marriage.
+        </p>
+
+        <div class="details-section">
+            <div class="date">Thursday, January 7, 2027</div>
+            <div class="time">11:00 AM</div>
+            <div class="location">Convention Centre, Kerala</div>
+        </div>
+
+        <div class="footer">
+            With warm regards
+        </div>
     </div>
-  </div>
-
-  <div class="music-bar">
-    <span>BGM</span>
-    <button id="toggleMusic" type="button">Play</button>
-  </div>
-
-  <!-- ഇഷ്ടമുള്ള MP3 ഫയൽ 'music.mp3' എന്ന പേരിൽ അതേ ഫോൾഡറിൽ ചേർക്കുക -->
-  <audio id="bgm" loop preload="metadata">
-    <source src="music.mp3" type="audio/mpeg" />
-  </audio>
-
-  <script>
-    const overlay = document.getElementById('overlay');
-    const openBtn = document.getElementById('openBtn');
-    const bgm = document.getElementById('bgm');
-    const toggleMusic = document.getElementById('toggleMusic');
-
-    function syncLabel() {
-      toggleMusic.textContent = bgm.paused ? 'Play' : 'Pause';
-    }
-
-    openBtn.addEventListener('click', async () => {
-      overlay.classList.add('hidden');
-      try {
-        await bgm.play();
-      } catch (_) {}
-      syncLabel();
-    });
-
-    toggleMusic.addEventListener('click', async () => {
-      if (bgm.paused) {
-        try { await bgm.play(); } catch (_) {}
-      } else {
-        bgm.pause();
-      }
-      syncLabel();
-    });
-  </script>
 </body>
 </html>
